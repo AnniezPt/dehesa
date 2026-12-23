@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,interactive-widget=resizes-content"
+  /><title>Dehesa · Cuaderno ganadero</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5ee;
+      color: #173b33;
+      font: 16px system-ui;
+    }
+    main,
+    header {
+      max-width: 1080px;
+      margin: auto;
+      padding: 20px;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    strong,
+    h1,
+    h2 {
+      font-family: Georgia;
+      font-weight: normal;
+      font-size: 32px;
+      margin: 0;
+    }
+    strong {
+      font-weight: bold;
+    }
+    small,
+    p {
+      color: #576961;
+      font-size: 14px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      border: 1px solid #d6ddd4;
+      border-radius: 12px;
+      padding: 12px;
+      color: inherit;
+      background: white;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: #729786;
+    }
+    .primary,
+    .hero {
+      background: #15493c;
+      color: white;
+      border: 0;
+    }
+    .hero {
+      padding: 28px;
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero svg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      width: 48%;
+    }
+    .hero div {
+      position: relative;
+      width: 52%;
+    }
+    h1 {
+      font-size: 38px;
+      margin: 8px 0 20px;
+    }
+    .hero input,
+    input,
+    select,
+    textarea {
+      width: 100%;
+      color: #183e32;
+    }
+    .hero input {
+      padding: 16px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 32% auto;
+      gap: 20px;
+      margin-top: 22px;
+    }
+    article,
+    aside,
+    dialog {
+      background: white;
+      border: 1px solid #e3e5db;
+      border-radius: 20px;
+      padding: 22px;
+      min-width: 0;
+    }
+    aside {
+      align-self: start;
+      padding: 14px;
+    }
+    #list {
+      max-height: 490px;
+      overflow: auto;
+    }
+    #list button {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      border: 0;
+      padding: 16px 10px;
+      align-items: center;
+    }
+    .active,
+    mark {
+      background: #e2efd9;
+      color: #164638;
+    }
+    mark {
+      padding: 5px 9px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    nav {
+      padding: 8px 4px 16px;
+    }
+    nav select {
+      width: auto;
+      padding: 8px;
+      font-size: 14px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 20px 0;
+    }
+    label {
+      display: block;
+      margin: 14px 0;
+    }
+    dialog {
+      width: min(440px, 96%);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #112e2866;
+    }
+    .entry {
+      border-left: 2px solid #cdded3;
+      padding: 0 0 22px 20px;
+      position: relative;
+    }
+    .entry:before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #428164;
+    }
+    .entry p {
+      margin: 6px 0;
+      white-space: pre-wrap;
+    }
+    article,
+    button {
+      overflow-wrap: anywhere;
+    }
+    .link {
+      border: 0;
+      padding: 4px;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+    footer {
+      margin: 20px 0;
+    }
+    @media (max-width: 720px) {
+      section {
+        display: block;
+      }
+      main,
+      header {
+        padding: 12px;
+      }
+      .hero {
+        padding: 18px;
+      }
+      .hero div {
+        width: 100%;
+      }
+      .hero svg {
+        opacity: 0.22;
+        width: 100%;
+      }
+      h1 {
+        font-size: 29px;
+      }
+      aside {
+        margin-bottom: 14px;
+      }
+      #list {
+        display: flex;
+      }
+      #list button {
+        flex: none;
+        width: auto;
+        gap: 10px;
+      }
+      article {
+        padding: 16px;
+      }
+      strong {
+        font-size: 26px;
+      }
+      header button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+
+    header strong {
+      margin-right: auto;
+    }
+    .hero {
+      padding: 22px 28px;
+    }
+    .hero b {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #d4e8c4;
+    }
+    h1 {
+      font-size: 32px;
+      margin: 5px 0 14px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 18px 0 12px;
+    }
+    .summary div {
+      background: #f3f6f1;
+      border-radius: 12px;
+      padding: 14px 10px;
+    }
+    .summary div:last-child {
+      background: #fff3d8;
+    }
+    .summary small,
+    .summary b {
+      display: block;
+      font-size: 13px;
+    }
+    .summary b {
+      margin-top: 5px;
+      font-size: 16px;
+    }
+    .quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .quick button {
+      background: #fff;
+      font-size: 14px;
+      padding: 11px;
+      color: #15493c;
+    }
+    details {
+      margin-top: 16px;
+      background: #fff;
+      border: 1px solid #e3e5db;
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details button {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      text-align: left;
+    }
+    #list .active {
+      box-shadow: inset 4px 0 #347b59;
+    }
+    @media (max-width: 720px) {
+      header {
+        gap: 6px;
+      }
+      header button {
+        font-size: 12px;
+        padding: 10px 7px;
+      }
+      header strong {
+        font-size: 23px;
+      }
+      .hero {
+        padding: 14px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .summary div {
+        padding: 10px 6px;
+      }
+      .summary small {
+        font-size: 12px;
+        min-height: 34px;
+      }
+      .summary b {
+        font-size: clamp(11px, 3.3vw, 15px);
+      }
+      .quick button {
+        flex: 1;
+        padding: 10px 4px;
+        font-size: 13px;
+      }
+      article h2 {
+        font-size: 24px;
+      }
+      article .primary {
+        font-size: 14px;
+        padding: 12px 9px;
+      }
+    }
+
+    :root {
+      --ink: #16382d;
+      --lime: #d3fb89;
+      --cream: #f7f7ef;
+    }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      letter-spacing: -1.6px;
+      font-weight: 700;
+      color: inherit;
+      text-decoration: none;
+      margin-right: auto;
+    }
+    h1,
+    h2,
+    h3 {
+      font-family: inherit;
+      font-weight: 550;
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+    em {
+      color: var(--lime);
+      font: italic 1.04em Georgia;
+    }
+    button,
+    .primary,
+    #startDraft {
+      border-radius: 40px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 19px;
+    }
+    .primary {
+      background: var(--ink);
+      color: white;
+    }
+    .primary:hover,
+    #startDraft:hover {
+      background: #e5ffb4;
+      color: var(--ink);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    :focus-visible {
+      outline: 3px solid #649347;
+      outline-offset: 3px;
+    }
+    .hero,
+    .photo {
+      background:
+        linear-gradient(90deg, #081b14cc, transparent 90%),
+        url(campo.jpg) 62% 54% / cover #16382d;
+    }
+    .hero {
+      padding: 34px;
+    }
+    .hero h1 {
+      font-size: clamp(35px, 4.2vw, 56px);
+      margin: 10px 0 20px;
+    }
+    .hero input {
+      border-radius: 40px;
+      padding: 14px 20px;
+    }
+    #startDraft {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 0;
+      margin-top: 12px;
+    }
+    #list .active,
+    mark {
+      background: #e4f6c7;
+    }
+    dialog {
+      background: var(--cream);
+      color: var(--ink);
+      border: 0;
+      border-radius: 26px;
+      padding: 0;
+      width: min(480px, 94vw);
+      max-width: 94vw;
+      max-height: 94dvh;
+      box-shadow: 0 24px 80px #06181150;
+    }
+    dialog::backdrop {
+      background: #071911a8;
+      backdrop-filter: blur(8px);
+    }
+    #draft {
+      width: min(880px, 94vw);
+    }
+    .voice-layout {
+      display: grid;
+      grid-template-columns: 42% 58%;
+    }
+    .photo {
+      background-image:
+        linear-gradient(#0b180e66, transparent 47%, #09190fd9), url(campo.jpg);
+      background-position: 76% center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+      color: white;
+    }
+    .photo h2 {
+      font-size: clamp(49px, 6vw, 74px);
+      line-height: 0.95;
+    }
+    .step,
+    .photo span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+    .step {
+      color: #48654e;
+      display: block;
+      margin: 6px 0 16px;
+    }
+    .editor,
+    form {
+      padding: 34px;
+    }
+    .editor h3 {
+      margin: 24px 0 12px;
+      font-size: clamp(30px, 3vw, 40px);
+    }
+    .editor p {
+      line-height: 1.5;
+      font-size: 15px;
+      margin: 10px 0 18px;
+    }
+    .editor small {
+      display: block;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .close,
+    #form button[aria-label] {
+      border: 1px solid #dae1d6;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font: 24px system-ui;
+    }
+    .close {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    label input,
+    label select,
+    label textarea {
+      margin-top: 5px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    .editor label {
+      margin-bottom: 7px;
+    }
+    #words {
+      font: italic 23px/1.35 Georgia;
+      padding: 16px;
+      resize: vertical;
+      display: block;
+    }
+    #sample {
+      margin: 6px 0;
+      background: none;
+      font-size: 13px;
+      padding: 5px 0;
+      text-underline-offset: 3px;
+    }
+    .actions {
+      margin: 18px 0;
+    }
+    #preview {
+      flex: 1;
+      background: var(--lime);
+      color: var(--ink);
+    }
+    #preview:hover {
+      background: #bee877;
+    }
+    #listen:before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      vertical-align: -3px;
+      margin-right: 8px;
+      background: currentColor;
+      clip-path: polygon(
+        0 40%,
+        12% 40%,
+        12% 60%,
+        0 60%,
+        0 40%,
+        25% 40%,
+        25% 15%,
+        37% 15%,
+        37% 85%,
+        25% 85%,
+        25% 40%,
+        48% 40%,
+        48% 0,
+        60% 0,
+        60% 100%,
+        48% 100%,
+        48% 40%,
+        73% 40%,
+        73% 22%,
+        85% 22%,
+        85% 78%,
+        73% 78%,
+        73% 40%,
+        100% 40%,
+        100% 60%,
+        90% 60%,
+        90% 40%
+      );
+    }
+    #feedback:empty,
+    #msg:empty {
+      display: none;
+    }
+    #feedback,
+    #msg {
+      color: #82421f;
+      font-size: 14px;
+    }
+    #form .primary {
+      width: 100%;
+    }
+    #form textarea {
+      resize: vertical;
+    }
+    @media (max-width: 720px) {
+      .brand {
+        font-size: 22px;
+        gap: 4px;
+      }
+      .brand svg {
+        width: 26px;
+      }
+      header button,
+      header .primary {
+        font-size: 12px;
+        padding: 10px 8px;
+      }
+      .hero {
+        padding: 18px;
+        background-position: 74% center;
+      }
+      .hero input {
+        padding: 12px;
+      }
+      #draft .voice-layout {
+        display: block;
+      }
+      .photo {
+        padding: 20px;
+        background-position: 65% 47%;
+        height: 145px;
+      }
+      .photo span {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+      .photo h2 {
+        font-size: 38px;
+      }
+      .photo br {
+        display: none;
+      }
+      .photo h2 br + em {
+        margin-left: 0;
+      }
+      .editor,
+      form {
+        padding: 20px;
+      }
+      .editor h3 {
+        font-size: 28px;
+        margin: 12px 0;
+      }
+      .step {
+        margin: 0 0 10px;
+      }
+      .editor p {
+        font-size: 14px;
+        margin: 8px 0 12px;
+      }
+      .close {
+        top: 12px;
+        right: 12px;
+      }
+      #words {
+        font-size: 20px;
+        padding: 12px;
+        height: 102px;
+      }
+      .actions {
+        margin: 12px 0;
+        gap: 6px;
+      }
+      .actions button {
+        font-size: 14px;
+        padding: 13px 12px;
+      }
+      #card .primary {
+        padding: 12px;
+        font-size: 14px;
+      }
+    }
+  [hidden]{display:none!important}.bar,#tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-start}.bar{justify-content:space-between;margin-bottom:12px}.bar button{background:none;border:none;text-decoration:underline}#tabs{margin-bottom:20px;padding:5px;border-radius:22px;background:#e8ebdf}#tabs button{border:0;background:transparent;flex:1;padding:12px 6px}#tabs [aria-pressed=true]{background:var(--ink);color:white}.pair{display:flex;gap:12px}.pair>*{min-width:0}.item{margin-top:16px;border-top:1px solid #d9e0d6;padding:18px 0 0}.item p{white-space:pre-wrap;font-size:16px}article form{padding:0;max-width:620px}output{display:block;font:20px monospace;margin:16px 0;user-select:all}.bar b{overflow-wrap:anywhere} @media(max-width:600px){ #tabs button{font-size:13px;padding:12px 2px}.pair{display:grid}}
+</style><link rel="stylesheet" href="panel.css">
+  <header>
+    <a class="brand" href="./"
+      ><svg
+        width="38"
+        height="38"
+        viewBox="0 0 40 40"
+        fill="none"
+        stroke="#16382d"
+        stroke-width="3.3"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3 30V19a17 17 0 0 1 34 0v11M3 20Q20 21 29 36M4 28Q13 29 19 37M37 18Q24 17 17 23M37 25L25 29M10 15l4-1M20 9v5M27 13l2-2"
+        /></svg
+      >Dehesa</a
+    ><button onclick="downloadCSV()">↓ Exportar CSV</button
+    ><button class="primary" onclick="page('book');animal()">＋ Nuevo animal</button>
+  <button class="phone account" onclick="page('profile')" aria-label="Mi perfil">{{ user.name[0]|upper }}</button></header>
+  <main>
+<div class="bar"><b>{{ farm.farm }}</b><button onclick="exitBook()">Cerrar sesión</button></div>
+<nav id="tabs" aria-label="Secciones"><button data-page="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Inicio</button><button data-page="book"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H14L22 12 12 22 3 13Z M8 8h1v1H8Z"/></svg>Rebaño</button><button data-page="past"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v6l4 2"/></svg>Historial</button><button data-page="channel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4H21V17H10L4 21V17H3Z M7 9h10M7 13h6"/></svg>Todos</button><button data-page="estate"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9L12 3 21 9V21ZM8 21V12H16V21M8 12l8 9M16 12l-8 9"/></svg>Mi finca</button><button data-page="profile">Mi perfil</button></nav>
+<div id="home" hidden>
+<div class="panorama"><small>RESUMEN DE LA EXPLOTACIÓN</small><h1>{{ farm.farm }}</h1><button onclick="page('book');$('startDraft').click()">Registrar por voz ↗</button></div>
+<div class="metrics" id="metrics"></div>
+<div class="columns"><article><div class="row"><h2>Actividad</h2><select aria-label="Filtrar actividad" id="scope"><option value="all">Todo</option><option value="herd">Registros</option><option value="chat">Mensajes</option></select></div><div id="feed"></div></article>
+<div><article><h2>Revisiones</h2><div id="due"></div><button class="link" onclick="page('book');$('agenda').open=true;$('agenda').scrollIntoView()">Abrir agenda →</button></article>
+<article><h2>Equipo</h2><div class="people"></div><button class="link" onclick="page('channel')">Ir al canal Todos →</button></article></div></div></div>
+<div id="estate" hidden><div class="columns"><article><small>EXPLOTACIÓN</small><h2>Mi finca</h2><button class="phone" onclick="downloadCSV()">Exportar rebaño en CSV</button>
+<form id="farmForm"><fieldset {% if not user.owner %}disabled{% endif %}>
+<label>Nombre de la finca<input name="farm" required maxlength="80" value="{{ farm.farm }}"></label>
+<label>Código REGA<input name="rega" maxlength="80" value="{{ farm.rega }}" placeholder="Sin especificar"></label>
+<label>Municipio<input name="town" maxlength="80" value="{{ farm.town }}"></label>
+<label>Provincia<input name="province" maxlength="80" value="{{ farm.province }}"></label>
+<label>Superficie en hectáreas<input type="number" step="0.01" min="0" max="9999999" name="area" value="{{ farm.area }}"></label>
+</fieldset>{% if user.owner %}<button class="primary">Guardar finca</button>{% else %}<p>Solo el administrador puede editar la finca.</p>{% endif %}</form></article>
+<article><h2>Equipo de la finca</h2><div class="people"></div>
+{% if user.owner %}<p>Los miembros pueden editar el rebaño y leer Todos. Cada invitación dura 24 horas y se usa una vez. Generar otra sustituye a la anterior.</p><button id="generate">Generar invitación</button><output id="code"></output>{% endif %}</article></div></div>
+<div id="profile" hidden><div class="columns"><article><div class="identity"><span class="avatar large">{{ user.name[0]|upper }}</span><div><h2>{{ user.name }}</h2><small>{{ 'Administrador' if user.owner else 'Miembro' }} · {{ farm.farm }}</small></div></div>
+<form id="rename"><button class="phone" type="button" onclick="exitBook()">Cerrar sesión</button><h3>Información personal</h3><label>Nombre visible<input name="display" value="{{ user.name }}" maxlength="80" required></label>
+<label>Correo de acceso<input readonly value="{{ user.email }}"></label>
+<label>Función en la finca<input name="job" placeholder="Ej. Responsable de ganado" value="{{ user.job }}" maxlength="80"></label>
+<label>Sobre mí<textarea name="bio" maxlength="400" rows="3" placeholder="Cuenta al equipo de qué te encargas">{{ user.bio }}</textarea></label>
+<p>Tu equipo verá tu nombre, función y presentación. El correo solo aparece en tu perfil.</p><button class="primary">Guardar perfil</button></form></article>
+<div><article><small>MI EXPLOTACIÓN</small><h2>{{ farm.farm }}</h2><p>{{ farm.town or 'Municipio sin indicar' }} · {{ farm.rega or 'Sin código REGA' }}</p><button class="link" onclick="page('estate')">Ver finca y equipo →</button></article>
+<article><h2>Mis mensajes recientes</h2><div id="myPosts"></div><button class="link" onclick="page('channel')">Abrir Todos →</button></article></div></div></div>
+<article id="past" hidden>
+<h2>Historial de animales</h2>
+<p>Busca un crotal o una anotación en toda la explotación.</p>
+<div class="pair"><input id="lookup" type="search" placeholder="Crotal o texto" aria-label="Buscar historial"><select id="category" aria-label="Tipo de registro"></select></div>
+<div id="timeline"></div></article>
+<article id="channel" hidden><h2>Todos</h2><p>Canal de {{ farm.farm }} · Solo para miembros de esta explotación.</p>
+<form id="send"><textarea id="bodyText" required maxlength="1200" aria-label="Mensaje" placeholder="Escribe un mensaje para el equipo…"></textarea><button class="primary">Enviar al equipo</button></form>
+<div id="posts" aria-live="polite"></div></article>
+<div id="book">
+<div class="hero">
+      <div>
+        <b>CUADERNO GANADERO · DEMO</b>
+        <h1>Buscar un <em>animal.</em></h1>
+        <input
+          type="search"
+          id="q"
+          placeholder="Número de crotal, p. ej. 632"
+          aria-label="Buscar por crotal"
+        />
+        <button id="startDraft">
+          <svg
+            style="position: static; width: 20px; height: 20px; opacity: 1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" /></svg
+          >Registrar por voz
+        </button>
+      </div>
+    </div>
+    <details id="agenda"></details>
+    <section>
+      <aside>
+        <nav>
+          <b id="count"></b
+          ><select id="filter" aria-label="Especie">
+            <option value="">Todos</option>
+            <option>Ovino</option>
+            <option>Bovino</option>
+          </select>
+        </nav>
+        <div id="list"></div>
+      </aside>
+      <article id="card"></article>
+    </section>
+</div><footer>
+      <small
+        >Piloto · Datos compartidos con tu explotación. Usa datos
+        ficticios. El CSV incluye todo el rebaño.</small
+      >
+    </footer>
+  </main>
+  <dialog id="modal">
+    <form id="form">
+      <span class="step" id="phase">DEHESA</span>
+      <div class="row">
+        <h2 id="title"></h2>
+        <button type="button" onclick="modal.close()" aria-label="Cerrar">
+          ×
+        </button>
+      </div>
+      <div id="fields"></div>
+      <p role="alert" id="msg"></p>
+      <button class="primary">Guardar</button>
+    </form>
+  </dialog>
+
+  <dialog id="draft" aria-labelledby="dictTitle">
+    <div class="voice-layout">
+      <div class="photo">
+        <span>DEHESA · CUADERNO GANADERO</span>
+        <h2 id="dictTitle">Registro <br />por <em>voz.</em></h2>
+      </div>
+      <div class="editor">
+        <button
+          class="close"
+          onclick="draft.close()"
+          aria-label="Cerrar dictado"
+        >
+          ×
+        </button>
+        <span class="step">01 / 02 · DICTADO</span>
+        <h3>¿Qué ha pasado?</h3>
+        <p>
+          Di el crotal, qué hiciste y cuándo. Puedes usar «hoy», «ayer» o
+          «anteayer».
+        </p>
+        <label for="words">Tu frase</label>
+        <textarea
+          id="words"
+          rows="3"
+          placeholder="La 670 parió ayer"
+        ></textarea>
+        <button class="link" id="sample">Cargar ejemplo de la 632</button>
+        <p id="feedback" role="status"></p>
+        <div class="row actions">
+          <button id="listen">Dictar</button>
+          <button class="primary" id="preview">Revisar registro →</button>
+        </div>
+        <small
+          >Usa datos ficticios. El navegador puede enviar audio a su proveedor
+          de voz. Dehesa no guarda el audio.</small
+        >
+      </div>
+    </div>
+  </dialog>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      modal = $("modal"),
+      form = $("form"),
+      q = $("q"),
+      species = $("filter"),
+      key = "dehesa-v1";
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const today = () => {
+      let d = new Date();
+      return new Date(+d - d.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 10);
+    };
+    const date = (s) => (s ? s.split("-").reverse().join("/") : "Sin fecha");
+    const account={{ user.id|tojson }};let revision={{ farm.rev|tojson }},herd={{ animals|tojson }};
+    let current = herd[0],
+      voice;
+    function pending(a) {
+      return a.events
+        .filter((e) => e[3])
+        .sort((a, b) => a[3].localeCompare(b[3]));
+    }
+    function overview(a) {
+      const last = (type) => a.events.find((e) => e[1] === type)?.[0];
+      const items = [
+        ["Última vacuna", last("Vacunación")],
+        a.sex === "Hembra"
+          ? ["Último parto", last("Parto")]
+          : ["Última anotación", a.events[0]?.[0]],
+        ["Revisión", pending(a)[0]?.[3]],
+      ];
+      return (
+        '<div class="summary">' +
+        items
+          .map(
+            ([label, day]) =>
+              "<div><small>" +
+              label +
+              "</small><b>" +
+              (day ? date(day) : "Sin datos") +
+              "</b></div>",
+          )
+          .join("") +
+        '</div><div class="quick">' +
+        [
+          "Vacunación",
+          "Medicación",
+          a.sex === "Hembra" ? "Parto" : "Observación",
+        ]
+          .map(
+            (type) =>
+              `<button onclick="recordEvent(undefined,'${type}')">＋ ${type}</button>`,
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    function agendaView() {
+      const tasks = herd
+        .flatMap((a) => pending(a).map((e) => ({ a, e })))
+        .sort((x, y) => x.e[3].localeCompare(y.e[3]));
+      const box = $("agenda");
+      box.innerHTML =
+        "<summary>Revisiones del rebaño · " +
+        tasks.length +
+        (tasks.length ? " &nbsp; · &nbsp; " + date(tasks[0].e[3]) : "") +
+        "</summary>" +
+        tasks
+          .map(
+            ({ a, e }) =>
+              `<button>${date(e[3])} · Crotal ${esc(a.id)} · ${esc(e[1])} · Ver registro</button>`,
+          )
+          .join("");
+      box.querySelectorAll("button").forEach(
+        (btn, i) =>
+          (btn.onclick = () => {
+            let { a, e } = tasks[i];
+            species.value = "";
+            q.value = a.id;
+            current = a;
+            box.open = false;
+            render();
+            recordEvent(a.events.indexOf(e));
+          }),
+      );
+    }
+    function render(reset = false) {
+      agendaView();
+      let rows = herd.filter(
+        (a) =>
+          a.id.includes(q.value.trim().toUpperCase()) &&
+          (!species.value || a.kind === species.value),
+      );
+      if (reset || !rows.includes(current))
+        current =
+          rows.find((a) => a.id === q.value.trim().toUpperCase()) || rows[0];
+      $("count").textContent = rows.length + " de " + herd.length;
+      $("list").innerHTML = rows
+        .map(
+          (a) =>
+            '<button class="' +
+            (a === current ? "active" : "") +
+            '">' +
+            esc(a.id) +
+            " <small>" +
+            a.kind +
+            "</small></button>",
+        )
+        .join("");
+      Array.from($("list").children).forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            current = rows[i];
+            render();
+          }),
+      );
+      const a = current;
+      $("card").innerHTML = a
+        ? `<div class="row"><h2>Crotal ${esc(a.id)}</h2><button class="primary" onclick="recordEvent()">＋ Añadir registro</button></div><p>${a.kind} · ${a.sex} · Nacimiento: ${date(a.born)}</p><p>${esc(a.breed||"Raza sin indicar")} · Madre: ${esc(a.mother||"—")} · Identificador: ${esc(a.tag||"—")} · ${date(a.identified)}</p><div class="row"><button class="link" onclick="animal(true)">Editar ficha</button><button class="link" onclick="individual()">Ver historial del animal →</button></div>${overview(a)}<hr><nav><b>Historial individual</b><small>${a.events.length} registros</small></nav>` +
+          (a.events
+            .map(
+              ([d, t, n, r], i) =>
+                `<div class="entry"><div class="row"><b>${esc(t)}</b><small>${date(d)}</small><button class="link" onclick="recordEvent(${i})">Editar</button></div><p>${esc(n)}</p>${r ? "<mark>Revisar el " + date(r) + "</mark>" : ""}</div>`,
+            )
+            .join("") || "<p>Aún no hay registros para este animal.</p>")
+        : "No hay animales para esta búsqueda. Revisa el filtro o pulsa Nuevo animal.";
+    }
+    q.oninput = species.onchange = () => {
+      render(true);
+      $("list").scrollTo(0, 0);
+    };
+    function openForm(title, html, save, afterSave) {
+      $("phase").textContent = afterSave
+        ? "02 / 02 · REVISIÓN"
+        : "DEHESA · CUADERNO";
+      $("title").textContent = title;
+      $("fields").innerHTML = html;
+      $("msg").textContent = "";
+      form.querySelector(".primary").textContent = "Guardar";
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        let next = structuredClone(herd),
+          id = save(next, Object.fromEntries(new FormData(form)));
+        if (!id) return;
+        try {
+          form.querySelector(".primary").disabled=true;
+          await api("herd",{animals:next,rev:revision}); revision++;
+        } catch(err) {
+          $("msg").textContent = err.message;
+          return;
+        }finally{form.querySelector(".primary").disabled=false}
+        afterSave?.();
+        herd = next;
+        current = herd.find((a) => a.id === id);
+        modal.close();
+        render();
+        document
+          .querySelector(".active")
+          ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      };
+      modal.showModal();
+    }
+    function animal(edit=false) {
+ const base=edit?current:{};
+      openForm(
+        edit?"Editar ficha":"Nuevo animal",
+        `<label>Crotal<input name="id" ${edit?"readonly":""} required maxlength="30" pattern="[A-Za-z0-9\\-]+" title="Letras, números o guiones"></label><label>Especie<select name="kind"><option>Ovino</option><option>Bovino</option></select></label><label>Sexo<select name="sex"><option>Hembra</option><option>Macho</option></select></label><label>Nacimiento (opcional)<input type="date" name="born" max="${today()}"></label><label>Raza<input name="breed" maxlength="60"></label><label>Crotal de la madre<input name="mother" maxlength="30"></label><label>Tipo de identificador<input name="tag" maxlength="60"></label><label>Fecha de identificación<input name="identified" type="date" max="${today()}"></label>`,
+        (next, a) => {
+          a.id = a.id.toUpperCase();
+          if(a.identified&&a.identified<a.born){$("msg").textContent="La identificación es anterior al nacimiento.";return}
+if(edit){Object.assign(next.find(x=>x.id===base.id),a);return base.id}
+if (next.some((x) => x.id === a.id)) {
+            $("msg").textContent = "Este crotal ya existe.";
+            return;
+          }
+          next.unshift({ ...a, events: [] });
+          q.value = species.value = "";
+          return a.id;
+        },
+      );
+      if(edit)for(const el of form.elements)if(el.name)el.value=base[el.name]||"";
+    }
+    function recordEvent(i, type = "Observación", proposal) {
+      let [d, t, n, r] = current.events[i] || [
+        proposal?.day ?? today(),
+        type,
+        proposal?.note || "",
+        "",
+      ];
+      openForm(
+        "Crotal " + current.id,
+        `<label>Tipo<select name="type">${["Observación", "Vacunación", "Enfermedad", "Medicación", "Aislamiento", "Alimentación", "Cubrición", "Gestación", "Parto","Entrada","Salida","Baja","Identificación"].map((x) => "<option " + (x === t ? "selected" : "") + ">" + x + "</option>").join("")}</select></label><label>Fecha<input type="date" name="day" required max="${today()}" value="${d}"></label><label>Detalles<textarea name="note" rows="3" required placeholder="Producto, lote, duración u observaciones…">${esc(n)}</textarea></label><button type="button" id="mic">Dictar detalles</button><p id="hint">El navegador puede enviar audio a su servicio de voz. Revisa el texto antes de guardar.</p><label>Próxima revisión (borra la fecha para retirarla de la agenda)<input name="review" type="date" value="${r}"></label>`,
+        (next, a) => {
+          if (
+            !a.note.trim() ||
+            a.day < current.born ||
+            (a.review && a.review < a.day)
+          ) {
+            $("msg").textContent =
+              "Escribe los detalles y comprueba el orden de nacimiento, registro y revisión.";
+            return;
+          }
+          let ev = next.find((x) => x.id === current.id).events;
+          ev.splice(i ?? 0, i === undefined ? 0 : 1, [
+            a.day,
+            a.type,
+            a.note.trim(),
+            a.review,
+          ]);
+          ev.sort((a, b) => b[0].localeCompare(a[0]));
+          return current.id;
+        },
+        proposal
+          ? () => {
+              words.value = "";
+            }
+          : undefined,
+      );
+      if (proposal) {
+        $("fields").insertAdjacentHTML(
+          "afterbegin",
+          "<p>" +
+            current.kind +
+            " · " +
+            current.sex +
+            " · Comprueba el crotal, el tipo y la fecha. " +
+            (!d ? "Selecciona la fecha del registro. " : "") +
+            (t === "Observación" ? "Sin categoría reconocida." : "") +
+            "</p>",
+        );
+        form.querySelector(".primary").textContent =
+          "Confirmar y guardar en " + current.id;
+      }
+      let Speech = window.SpeechRecognition || window.webkitSpeechRecognition,
+        m = $("mic"),
+        hint = $("hint"),
+        note = form.elements.note;
+      if (!Speech) {
+        m.hidden = true;
+        hint.textContent =
+          "Dictado no disponible. Puedes usar el micrófono del teclado.";
+        return;
+      }
+      m.onclick = () => {
+        let s = (voice = new Speech());
+        s.lang = "es-ES";
+        s.onresult = (e) => {
+          note.value = (note.value + " " + e.results[0][0].transcript).trim();
+        };
+        s.onerror = () =>
+          (hint.textContent = "No se pudo dictar. Escribe los detalles.");
+        s.onend = () => {
+          m.disabled = false;
+          m.textContent = "Dictar detalles";
+        };
+        s.start();
+        m.disabled = true;
+        m.textContent = "Escuchando…";
+      };
+    }
+    modal.onclose = () => voice?.abort();
+    const draft = $("draft"),
+      words = $("words"),
+      statusText = $("feedback"),
+      listen = $("listen");
+    const SpeechAPI =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+    let listening;
+    $("startDraft").onclick = () => {
+      draft.showModal();
+      statusText.textContent = SpeechAPI
+        ? ""
+        : "Usa el micrófono del teclado o escribe la frase.";
+      listen.hidden = !SpeechAPI;
+    };
+    $("sample").onclick = () => {
+      words.value = "A la 632 le he puesto hoy una vacuna";
+      if(!matchMedia("(pointer: coarse)").matches)words.focus();
+    };
+    function finishVoice() {
+      listening = null;
+      listen.textContent = "Dictar";
+      words.readOnly = false;
+      $("preview").disabled = $("sample").disabled = false;
+    }
+    draft.onclose = () => {
+      const old = listening;
+      finishVoice();
+      old?.abort();
+    };
+    listen.onclick = () => {
+      if (listening) {
+        listening.stop();
+        return;
+      }
+      try {
+        const s = (listening = new SpeechAPI());
+        s.lang = "es-ES";
+        s.onresult = (e) => {
+          if (listening !== s) return;
+          words.value = (words.value + " " + e.results[0][0].transcript).trim();
+          statusText.textContent = "Comprueba el crotal y la frase.";
+        };
+        s.onerror = () => {
+          if (listening === s)
+            statusText.textContent =
+              "No se pudo escuchar. Revisa el permiso del micrófono o escribe la frase.";
+        };
+        s.onend = () => {
+          if (listening === s) finishVoice();
+        };
+        statusText.textContent = "Escuchando…";
+        listen.textContent = "Detener";
+        words.readOnly = $("preview").disabled = $("sample").disabled = true;
+        s.start();
+      } catch {
+        finishVoice();
+        statusText.textContent = "Dictado no disponible. Escribe la frase.";
+      }
+    };
+    const rules = [
+      ["Vacunación", /\bvacun\w*/],
+      ["Parto", /\b(pario|parido|parto|parir)\b/],
+      ["Gestación", /\b(prenada|gestante|gestacion|embarazada)\b/],
+      ["Cubrición", /\b(cubricion|cubierta|monta|inseminacion)\b/],
+      ["Medicación", /\b(medic\w+|antibiotico\w*|penicilina|tratamiento)\b/],
+      ["Aislamiento", /\b(aisl\w+|apartad[ao])\b/],
+      ["Enfermedad", /\b(enferm\w+|fiebre|diarrea|cojera)\b/],
+      ["Alimentación", /\b(pienso|forraje|aliment\w+|heno)\b/],
+    ];
+    function interpret(raw) {
+      const text = raw
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+      const tokens = text.match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [];
+      const ids = [
+        ...new Set(
+          tokens.filter((x) => /\d/.test(x)).map((x) => x.toUpperCase()),
+        ),
+      ];
+      if (ids.length !== 1)
+        return {
+          error: ids.length
+            ? "Hay varias cifras. Deja solo un crotal y añade el resto en Detalles al revisar."
+            : "Escribe el crotal en cifras, por ejemplo 632.",
+        };
+      const animal = herd.find((a) => a.id === ids[0]);
+      if (!animal)
+        return {
+          error: "No encuentro el crotal " + ids[0] + ". Comprueba el número.",
+        };
+      if (
+        /\b(no|sin|nunca|pendiente|manana|proximo|falta|toca|debo|hay que|voy a|tengo que)\b/.test(
+          text,
+        )
+      )
+        return {
+          error:
+            "No está claro si ya ocurrió. Describe solo lo realizado o usa el registro manual.",
+        };
+      const matches = rules.filter(([, re]) => re.test(text));
+      if (matches.length > 1)
+        return {
+          error: "He detectado varias actuaciones. Regístralas de una en una.",
+        };
+      const dates = [...new Set(text.match(/\b(hoy|ayer|anteayer)\b/g) || [])];
+      const day = new Date(today() + "T12:00:00Z");
+      day.setUTCDate(
+        day.getUTCDate() - ({ hoy: 0, ayer: 1, anteayer: 2 }[dates[0]] || 0),
+      );
+      return {
+        animal,
+        type: matches[0]?.[0] || "Observación",
+        day: dates.length === 1 ? day.toISOString().slice(0, 10) : "",
+        note: raw.trim(),
+      };
+    }
+    $("preview").onclick = () => {
+      const result = interpret(words.value);
+      if (result.error) {
+        statusText.textContent = result.error;
+        return;
+      }
+      draft.close();
+      q.value = result.animal.id;
+      species.value = "";
+      current = result.animal;
+      render();
+      recordEvent(undefined, result.type, result);
+    };
+
+    function downloadCSV() {
+      let rows = [
+        [
+          "Crotal",
+          "Especie",
+          "Sexo",
+          "Nacimiento","Raza","Madre","Identificador","Fecha identificación",
+          "Fecha",
+          "Tipo",
+          "Detalles",
+          "Revisión",
+        ],
+      ];
+      for (let a of herd)
+        for (let ev of a.events.length ? a.events : [["", "", "", ""]])
+          rows.push([a.id, a.kind, a.sex, a.born,a.breed||"",a.mother||"",a.tag||"",a.identified||"", ...ev]);
+      let csv = rows
+        .map((row) =>
+          row
+            .map(
+              (v) =>
+                '"' +
+                (/^[\s]*[=+@-]/.test(v) ? "'" : "") +
+                v.replaceAll('"', '""') +
+                '"',
+            )
+            .join(";"),
+        )
+        .join("\r\n");
+      let link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
+      );
+      link.download = "dehesa-" + today() + ".csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+    }
+async function api(path,body){
+ const r=await dehesaRequest(path,{method:body?'POST':'GET',headers:{'X-Dehesa':'1','X-Account':String(account),'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(r.status===401){sessionStorage.removeItem('dehesa-session');location.reload();throw Error('Sesión finalizada')}
+ const result=await r.json().catch(()=>({}))
+ if(!r.ok)throw Error(result.error||'No se pudo completar la operación. Revisa los datos y la conexión.')
+ return result
+}
+let messages=[]
+const members={{ members|default([])|tojson }}
+const personId={{ user.id|tojson }}
+const block=(icon,title,sub,body='',action='',chat=false)=>`<div class="activity"><span class="avatar ${chat?'chat':''}">${esc(icon)}</span><div><b>${esc(title)}</b><small>${esc(sub)}</small>${body?'<p>'+esc(body)+'</p>':''}${action}</div></div>`
+for(const box of document.querySelectorAll('.people'))box.innerHTML=members.map(m=>block(m.name[0].toUpperCase(),m.name,[m.owner?'Administrador':'Miembro',m.job].filter(Boolean).join(' · '),m.bio)).join('')
+function focusAnimal(id){current=herd.find(a=>a.id===id);q.value=id;species.value='';page('book');render();$('card').scrollIntoView()}
+function renderOverview(){
+ const all=herd.flatMap(a=>a.events.map(e=>({a,e})))
+ const due=all.filter(x=>x.e[3]).sort((a,b)=>a.e[3].localeCompare(b.e[3]))
+ const metrics=[['Animales',herd.length,''],...['Ovino','Bovino'].map(k=>[k,herd.filter(a=>a.kind===k).length,k]),['Revisiones',due.length,'agenda']]
+ $('metrics').innerHTML=metrics.map(([label,count])=>`<button>${label}<b>${count}</b></button>`).join('')
+ $('metrics').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{page('book');q.value='';species.value=i===3?'':metrics[i][2];render(true);$('agenda').open=i===3;if(i===3)$('agenda').scrollIntoView()})
+ const openLink=a=>`<button class="link" data-animal="${esc(a.id)}">Ver ficha →</button>`
+ $('due').innerHTML=due.slice(0,4).map(({a,e})=>block('◷',a.id+' · '+e[1],(e[3]<today()?'Vencida · ':'')+date(e[3]),'',openLink(a))).join('')||'<p>Sin revisiones programadas.</p>'
+ const events=all.map(({a,e})=>({key:e[0],kind:'herd',html:block('↗',e[1]+' · '+a.id,date(e[0])+' · '+a.kind,e[2],openLink(a))}))
+ const chats=messages.map(m=>{const time=new Date(m.created.replace(' ','T')+'Z');return {mine:m.uid===personId,key:time.toLocaleDateString('sv-SE')+' '+time.toTimeString(),kind:'chat',html:block(m.name[0].toUpperCase(),m.name,'Todos · '+time.toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}),m.body,'',true)}})
+ const scope=$('scope').value
+ $('feed').innerHTML=[...events,...chats].filter(x=>scope==='all'||scope===x.kind).sort((a,b)=>b.key.localeCompare(a.key)).slice(0,15).map(x=>x.html).join('')||'<p>Sin actividad para este filtro.</p>'
+ $('myPosts').innerHTML=chats.filter(x=>x.mine).slice(0,3).map(x=>x.html).join('')||'<p>Todavía no has escrito en Todos.</p>'
+ $('posts').innerHTML=chats.map(x=>x.html).join('')||'<p>Aún no hay mensajes.</p>'
+}
+$('home').onclick=e=>{if(e.target.dataset.animal)focusAnimal(e.target.dataset.animal)}
+$('scope').onchange=renderOverview
+$('farmForm').onsubmit=async e=>{e.preventDefault();try{await api('farm',Object.fromEntries(new FormData(e.target)));location.replace('cuaderno.html#estate');location.reload()}catch(err){alert(err.message)}}
+
+function page(id){
+ if(!['home','past','book','channel','estate','profile'].includes(id))id='home'
+ history.replaceState(null,'','#'+id);if(matchMedia('(max-width: 760px)').matches)window.scrollTo(0,0)
+
+ for(const b of document.querySelectorAll('#tabs button')){
+ $(b.dataset.page).hidden=b.dataset.page!==id
+ b.setAttribute('aria-pressed',String(b.dataset.page===id))
+ }
+ if(id==='past')historyList()
+ if(['home','profile','channel'].includes(id)){renderOverview();readPosts()}
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>page(b.dataset.page))
+function historyList(){
+ const rows=herd.flatMap(a=>a.events.map((ev,i)=>({a,ev,i}))).sort((x,y)=>y.ev[0].localeCompare(x.ev[0]))
+ const filter=$('category'),prev=filter.value
+ filter.replaceChildren(new Option('Todas las actuaciones',''),...[...new Set(rows.map(r=>r.ev[1]))].sort().map(t=>new Option(t,t)))
+ filter.value=prev; if(filter.selectedIndex<0)filter.selectedIndex=0
+ const term=$('lookup').value.trim().toLowerCase()
+ const hits=rows.filter(({a,ev})=>(!term||a.id.toLowerCase()===term||(!herd.some(x=>x.id.toLowerCase()===term)&&ev[2].toLowerCase().includes(term)))&&(!filter.value||ev[1]===filter.value))
+ $('timeline').innerHTML=hits.map(({a,ev})=>`<div class="item"><div class="row"><b>${esc(a.id)} · ${esc(ev[1])}</b><small>${date(ev[0])}</small></div><p>${esc(ev[2])}</p><button class="link">Abrir ficha</button></div>`).join('')||'<p>No hay registros para esta búsqueda.</p>'
+ $('timeline').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{current=hits[i].a;q.value=current.id;species.value='';page('book');render();$('card').scrollIntoView()})
+}
+$('lookup').oninput=$('category').onchange=historyList
+function individual(){ $('lookup').value=current.id;$('category').value='';page('past');$('past').scrollIntoView()}
+async function readPosts(){
+ try{const data=await api('posts');messages=data.posts;renderOverview()}
+ catch(e){$('posts').textContent=e.message}
+}
+setInterval(()=>{if((!$('channel').hidden||!$('home').hidden||!$('profile').hidden)&&!document.hidden)readPosts()},15000)
+$('send').onsubmit=async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{await api('posts',{body:$('bodyText').value});$('bodyText').value='';await readPosts()}catch(e){alert(e.message)}finally{button.disabled=false}}
+$('rename').onsubmit=async e=>{e.preventDefault();try{await api('profile',{name:e.target.elements.display.value,job:e.target.elements.job.value,bio:e.target.elements.bio.value});location.replace('cuaderno.html#profile');location.reload()}catch(e){alert(e.message)}}
+if($('generate'))$('generate').onclick=async()=>{try{$('code').textContent=(await api('invite',{})).code}catch(e){alert(e.message)}}
+async function exitBook(){try{await api('logout',{});sessionStorage.removeItem('dehesa-session');location.replace('cuaderno.html')}catch(e){alert(e.message)}}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+
+const initial=location.hash;
+render();page(["#voz","#ejemplo"].includes(initial)?"book":(/^#(home|book|past|profile|channel|estate)$/.test(initial)?initial.slice(1):'home'));
+    if (["#voz", "#ejemplo"].includes(initial)) {
+      $("startDraft").click();
+      if (initial === "#ejemplo") $("sample").click();
+    }
+  </script>
+</html>
