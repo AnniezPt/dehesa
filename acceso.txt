@@ -11,7 +11,7 @@ main{width:min(90%,460px);padding:22px 0 calc(24px + env(safe-area-inset-bottom)
 main small:first-child{margin:0;font-size:12px;letter-spacing:1px}h2{font-size:32px;margin:12px 0 20px}
 label{font-weight:600}input,select{min-width:0;scroll-margin-block:24px}body:has(input:focus) aside{position:static}
 }
-</style>
+footer{flex-wrap:wrap}.credit{display:block;color:#53675d;font:500 14px/1.5 Manrope,system-ui,sans-serif}.credit a{display:inline-block;color:#16382d;font:700 14px/1.5 Manrope,system-ui,sans-serif;letter-spacing:normal;text-decoration:underline;text-underline-offset:3px;padding:11px 0}.credit a:hover{color:#46704a}</style>
 <aside><a href="./">Dehesa</a><h1>El campo <br>tiene <em>voz.</em></h1></aside>
 <main><small>CUADERNO GANADERO · PILOTO</small><h2 id="heading">Iniciar sesión</h2>
 <form id="access" method="post">
@@ -25,7 +25,7 @@ label{font-weight:600}input,select{min-width:0;scroll-margin-block:24px}body:has
 <label>Contraseña<input required type="password" minlength="10" maxlength="256" placeholder="Mínimo 10 caracteres" autocomplete="current-password" name="password"></label>
 <p id="error" role="alert"></p><button id="submitBtn">Entrar →</button>
 <button type="button" id="toggle">Crear mi perfil</button></form>
-<small>Prueba con datos ficticios. El rebaño y el canal Todos se comparten solo dentro de tu explotación.</small></main>
+<small>Prueba con datos ficticios. El rebaño y el canal Todos se comparten solo dentro de tu explotación.</small><span class="credit">Creado por <a href="https://www.linkedin.com/in/ana-p-283529295/" target="_blank" rel="noopener noreferrer" aria-label="Ana Pérez Toledo en LinkedIn">Ana Pérez Toledo</a></span></main>
 <script>
 const $=id=>document.getElementById(id),f=$('access');let signup=false
 function update(){

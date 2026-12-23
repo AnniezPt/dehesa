@@ -689,7 +689,7 @@
       }
     }
   [hidden]{display:none!important}.bar,#tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-start}.bar{justify-content:space-between;margin-bottom:12px}.bar button{background:none;border:none;text-decoration:underline}#tabs{margin-bottom:20px;padding:5px;border-radius:22px;background:#e8ebdf}#tabs button{border:0;background:transparent;flex:1;padding:12px 6px}#tabs [aria-pressed=true]{background:var(--ink);color:white}.pair{display:flex;gap:12px}.pair>*{min-width:0}.item{margin-top:16px;border-top:1px solid #d9e0d6;padding:18px 0 0}.item p{white-space:pre-wrap;font-size:16px}article form{padding:0;max-width:620px}output{display:block;font:20px monospace;margin:16px 0;user-select:all}.bar b{overflow-wrap:anywhere} @media(max-width:600px){ #tabs button{font-size:13px;padding:12px 2px}.pair{display:grid}}
-</style><link rel="stylesheet" href="panel.css">
+footer{flex-wrap:wrap}.credit{display:block;color:#53675d;font:500 14px/1.5 Manrope,system-ui,sans-serif}.credit a{display:inline-block;color:#16382d;font:700 14px/1.5 Manrope,system-ui,sans-serif;letter-spacing:normal;text-decoration:underline;text-underline-offset:3px;padding:11px 0}.credit a:hover{color:#46704a}</style><link rel="stylesheet" href="panel.css">
   <header>
     <a class="brand" href="./"
       ><svg
@@ -790,7 +790,7 @@
         >Piloto · Datos compartidos con tu explotación. Usa datos
         ficticios. El CSV incluye todo el rebaño.</small
       >
-    </footer>
+    <span class="credit">Creado por <a href="https://www.linkedin.com/in/ana-p-283529295/" target="_blank" rel="noopener noreferrer" aria-label="Ana Pérez Toledo en LinkedIn">Ana Pérez Toledo</a></span></footer>
   </main>
   <dialog id="modal">
     <form id="form">
